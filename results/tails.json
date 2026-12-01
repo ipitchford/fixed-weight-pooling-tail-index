@@ -1,0 +1,111 @@
+{
+ "approx_constant": {
+  "cubic": {
+   "min_ratio_to_bound": "6.79624",
+   "variation": "1.83258"
+  },
+  "logit": {
+   "min_ratio_to_bound": "8.20502",
+   "variation": "2.0433"
+  },
+  "sin": {
+   "min_ratio_to_bound": "4.77697",
+   "variation": "39.353"
+  }
+ },
+ "checks_passed": 869,
+ "cutoff": {
+  "kaniadakis": {
+   "M": "3.0",
+   "samples": 400,
+   "samples_with_T_above_M": 293
+  },
+  "student": {
+   "M": "3.45485",
+   "samples": 400,
+   "samples_with_T_above_M": 298
+  }
+ },
+ "kaniadakis": {
+  "1.5": {
+   "t_kappa": "1.7099759"
+  },
+  "2": {
+   "t_kappa": "1.316074"
+  },
+  "3": {
+   "t_kappa": "1.122462"
+  }
+ },
+ "kaniadakis_mass_ratios": [
+  {
+   "a": "0.3",
+   "b": "0.7",
+   "criterion": "0.7798476",
+   "kappa": "0.7",
+   "two_step": "2.9735128"
+  },
+  {
+   "a": "0.3",
+   "b": "0.7",
+   "criterion": "1.3843826",
+   "kappa": "2",
+   "two_step": "0.19811208"
+  },
+  {
+   "a": "0.25",
+   "b": "0.25",
+   "criterion": "1.0",
+   "kappa": "2",
+   "two_step": "1.34198"
+  },
+  {
+   "a": "0.3",
+   "b": "0.3",
+   "criterion": "0.73332705",
+   "kappa": "1.2",
+   "two_step": "3.1479646"
+  }
+ ],
+ "numbers": {
+  "Phi_minus_1": "0.158655",
+  "beta_crit_nu_half": {
+   "2": "0.5",
+   "4": "0.75",
+   "8": "0.875"
+  },
+  "critical_index_log2_over_log3": "0.6309297536",
+  "critical_kappa_log3_over_log2": "1.584962501",
+  "phi_1_over_3": "0.0806569",
+  "prop81_diagonal_fixed_point": "0.49997287",
+  "thm82_fixed_point_r": "0.804915749",
+  "thm82_gaussian_prior": "0.841344746",
+  "weatherson_limit": "-0.967039"
+ },
+ "student_rho": {
+  "0.25": {
+   "rho_far": "5.0",
+   "u0_on_grid": "0.3162"
+  },
+  "0.5": {
+   "rho_far": "3.0",
+   "u0_on_grid": "0.5623"
+  },
+  "0.8": {
+   "rho_far": "2.25",
+   "u0_on_grid": "1.778"
+  },
+  "1": {
+   "max_rho_on_grid": "2.0",
+   "rho_far": "2.0"
+  },
+  "1.5": {
+   "max_rho_on_grid": "1.66667",
+   "rho_far": "1.6666667"
+  },
+  "3": {
+   "max_rho_on_grid": "1.33333",
+   "rho_far": "1.3333333"
+  }
+ }
+}

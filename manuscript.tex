@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold},pdfauthor={Anonymous}}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Odds}{\mathrm O}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\allowdisplaybreaks
+\title{Fixed-weight pooling of calibrated binary forecasts:\\ a tail-index threshold\\[4pt]
+\large When can a weighted average of calibrated probabilities be the exact Bayesian posterior?}
+\author{Anonymous}
+\date{November 2026\\ DOI 10.5281/zenodo.24723255}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Several experts give probabilities for the same event, and each expert is calibrated: an event reported to have probability $x$ happens with frequency $x$. A decision maker who trusts each expert would like a simple rule for the probability of the event given all the reports. The most common rules average the reports with fixed weights on some scale, such as the probability, log-odds or probit scale. Dawid, DeGroot and Mortera conjectured in 1995 that such a rule without a constant term can be the exact posterior only if one expert is redundant, and that the two experts and the prior cannot all receive positive weight. For positive weights summing to one, the first conjecture was later endorsed and then proved for finite probability spaces. We show that both conjectures fail on countable spaces, with explicit rational examples, and we find exactly when they fail. The answer depends on the tails of the averaging scale. Write the pool as $g(Z)=\sum_i a_ig(X_i)+\beta g(\pi)$, where $\pi$ is the prior and $\beta=1-\sum_ia_i\ge0$. Suppose the distribution function $g^{-1}$ has tails that decay like a power of index $\nu$. For Student-$t$ quantile scales with $\nu$ degrees of freedom, and for Kaniadakis deformed log-odds scales with $\nu=1/\kappa$, calibrated experts can disagree under the pool if and only if $\sum_ia_i^\nu>1$. Two experts can then attain any prior with a joint report density that is positive almost everywhere. The log-odds and probit scales never allow disagreement. For two experts with positive prior weight, on general scales whose tails satisfy a regularity condition, the lighter of the two tails decides. On bounded scales an Osgood integral gives a sharp regularity boundary, and a quantitative bound controls approximate coherence. Finally, the prior cannot be read off a pooling rule: one smooth rule with a single diagonal fixed point is compatible with every prior. The positive results are existence results for constructed information structures. They are not recommendations for pooling any particular panel.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+This section states the problem, says what was known, lists what is new and gives a roadmap.
+
+\paragraph{The problem.} Let $D\in\{0,1\}$ indicate an uncertain event and let $\pi=\Prob(D=1)\in(0,1)$ be the prior. Experts $1,\dots,m$ report probabilities $X_1,\dots,X_m\in(0,1)$. Expert $i$ is \emph{calibrated} if
+\begin{equation}\label{eq:cal}
+ \E[D\mid X_i]=X_i\qquad\text{almost surely.}
+\end{equation}
+This holds, for example, when the experts share a common prior and each reports the conditional probability of the event given private information. In the language of philosophy, a decision maker with these beliefs \emph{defers} to each expert. The decision maker's probability of the event given all reports is
+\[
+ Z=\E[D\mid X_1,\dots,X_m].
+\]
+The question is whether $Z$ can be a simple fixed function of the reports. The functions in common use are fixed-weight averages on a transformed scale. Take a continuous, strictly increasing link $g:(0,1)\to\RR$, weights $a_i>0$ and a prior weight $\beta=1-\sum_ia_i\ge0$. The pool is
+\begin{equation}\label{eq:pool}
+ g(Z)=\sum_{i=1}^m a_i\,g(X_i)+\beta\,g(\pi).
+\end{equation}
+The identity link gives the linear opinion pool; the log-odds link $g(p)=\log\{p/(1-p)\}$ gives the geometric (logarithmic) pool; the probit link gives averaging of normal quantiles. The weights are fixed: they do not depend on the reports. Quasi-arithmetic pools of this kind also arise as max-min optimal aggregators for proper scoring rules \cite{NR}. A law of $(D,X_1,\dots,X_m)$ is \emph{compatible} with \eqref{eq:pool} if the reports are calibrated, they differ with positive probability, and \eqref{eq:pool} holds almost surely.
+
+\paragraph{Why it matters.} Averaging on a fixed scale is the default way to combine forecasts, from weather and economic panels to forecasting tournaments. If no such rule can ever be the exact Bayesian answer when calibrated experts disagree, then every averaging rule needs recalibration even in ideal conditions. Ranjan and Gneiting made this point for the linear pool \cite{RG}. The same question arises in the philosophy of deference: can a rational agent defer to two experts and still split the difference when they disagree \cite{Zhang,Weatherson}?
+
+\paragraph{What was known.} For the linear pool the answer is no: any nontrivial weighted average of distinct calibrated forecasts is itself uncalibrated \cite[Thm.~2.1]{RG}. Dawid, DeGroot and Mortera \cite[\S4.1]{DDM} showed for two experts that a linear pool with a constant term cannot give strictly positive weight to both experts and the prior, and that a linear pool without a constant term is compatible only if one expert is \emph{extraneous}, that is, the posterior equals the other expert's report. They wrote the common pooling rules in the generalised linear form $g(Z)=\alpha_1g(X_1)+\alpha_2g(X_2)+c$ with a continuous monotone link $g$ \cite[eq.~(6)]{DDM}, and conjectured that $c=0$ forces an extraneous expert for every formula of this form \cite[\S4.5, p.~283]{DDM}. Gneiting and Ranjan \cite[after Thm.~3.4]{GR} and Zhang \cite[\S4]{Zhang} state the conjecture for positive weights summing to one, with a strictly monotone link; Gneiting and Ranjan's own analogue also allows weights summing to less than one. Gneiting and Ranjan proved an analogue for continuous predictive distributions, stated that their proof does not apply to binary outcomes, and wrote that they share the belief \cite[after Thm.~3.4]{GR}. They also showed that weights greater than one can work: a probit pool without a constant term and with both weights above one is coherent in a Gaussian model \cite[Ex.~3.5]{GR}, which already refutes the conjecture when the weights are unrestricted. Zhang proved the conjecture, under a slightly stronger monotonicity assumption, whenever the prior has a finite domain \cite[Thm.~2]{Zhang}. On infinite spaces, Weatherson built a Gaussian model in which the posterior always lies strictly between two disagreeing reports \cite[\S1]{Weatherson}. His weights depend on the reports, and his rule is not a fixed-weight pool of the form \eqref{eq:pool} for any link. In Weatherson's model a direct calculation from his displayed densities gives the posterior
+\[
+ M(x,y)=\frac{h(x)\,x+h(y)\,y}{h(x)+h(y)},\qquad h(x)=\exp\{\tfrac32(\Phi^{-1}(x))^2\},
+\]
+where $\Phi$ is the standard normal distribution function and $\phi$ its density. A pool \eqref{eq:pool} with positive weights is strictly increasing in each report. The sign of $\partial_xM$ is the sign of $1+(h'(x)/h(x))(x-M)$. As $y\downarrow0$, $h(y)\to\infty$ and $M\to0$, so this quantity tends to $1+x\,h'(x)/h(x)$. At $x=\Phi(-1)$ the limit is $1-3\Phi(-1)/\phi(1)\approx-0.967<0$, since $\Phi(-1)\approx0.1587$ exceeds $\phi(1)/3\approx0.0807$. By continuity, $M$ decreases in $x$ on a set of positive probability under his Gaussian law, so no fixed link and fixed positive weights reproduce it.
+
+Dawid, DeGroot and Mortera made two further conjectures \cite[\S4.5, pp.~282--283]{DDM}. First, when the rule has the form $g(Z)=\alpha_1g(X_1)+\alpha_2g(X_2)+\alpha_0g(\pi)$ with $\alpha_0+\alpha_1+\alpha_2=1$, which is \eqref{eq:pool} with $m=2$ and $\beta=\alpha_0$, the three coefficients cannot all be strictly positive. Second, for a continuous rule $\Psi$ and any compatible law with no mass at $(0,0)$ or $(1,1)$, the prior is a fixed point on the diagonal, $\Psi(\pi,\pi)=\pi$; this would identify the prior whenever the rule has a single interior diagonal fixed point.
+
+\paragraph{What is new.} The main results are as follows.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The normalised conjecture is false on countable spaces.} Section~\ref{sec:examples} gives two explicit laws with rational reports in which two calibrated experts always disagree and a fixed equal-weight pool is the exact posterior. One uses a smooth heavy-tailed link; the other uses a bounded piecewise-linear link. The second law also admits, for every triple of positive coefficients summing to one, a link that gives the experts and the prior those coefficients, which refutes the three-coefficient conjecture.
+\item \emph{An exact threshold, decided by the tail of the scale.} For Student-$t$ quantile links and for Kaniadakis deformed log-odds links, Theorem~\ref{thm:main} gives a necessary and sufficient condition for every panel size, every weight vector and every prior weight. The log-odds and probit links never allow disagreement.
+\item \emph{Two general mechanisms.} Section~\ref{sec:rigid} isolates the two obstructions. If the link is concave on the odds scale, pooling forces consensus for every weight vector. If the prior has positive weight, a cutoff argument in one tail of the scale decides the matter. Section~\ref{sec:construct} builds compatible laws, whenever the criterion holds, for every link whose tails vary regularly (with symmetric tails when $m\ge3$). For two experts and positive prior weight the classification holds for general links whose two tails may differ, and the lighter tail decides (Theorem~\ref{thm:asym}).
+\item \emph{Bounded scales.} On a compact transformed interval, a link is forced to give consensus for every weight vector exactly when its log-derivative has a modulus of continuity satisfying Osgood's divergence condition, in the sense of uniform classes (Theorem~\ref{thm:osgood}). A quantitative inequality bounds the disagreement of experts by the error of an approximately coherent pool and the experts' calibration errors (Theorem~\ref{thm:approx}).
+\item \emph{The prior is not identified by the pool.} A three-line example shows that the prior need not be a diagonal fixed point. One analytic pooling rule with a single interior diagonal fixed point is compatible with every prior in $(0,1)$, each with a smooth, everywhere-positive joint density (Theorem~\ref{thm:prior}).
+\end{enumerate}
+
+\paragraph{The main theorem.} Let $F_\nu$ be the Student-$t$ distribution function with $\nu>0$ degrees of freedom. For $\kappa>0$ the Kaniadakis logarithm \cite{KS} is $\ln_\kappa(t)=(t^\kappa-t^{-\kappa})/(2\kappa)$ for $t>0$; it tends to $\log t$ as $\kappa\downarrow0$. The corresponding link is the deformed log-odds
+\[
+ g_\kappa(p)=\ln_\kappa\!\Big(\frac p{1-p}\Big)=\frac{\sinh(\kappa\operatorname{logit}p)}{\kappa},
+\]
+and $g_0=\operatorname{logit}$. Choosing a Student or Kaniadakis link places no distributional assumption on the reports or on the event.
+
+\begin{theorem}[Tail-index threshold]\label{thm:main}
+Let $g$ be either the Student quantile link $F_\nu^{-1}$ with $\nu>0$, or the Kaniadakis link $g_\kappa$ with $\kappa>0$, in which case put $\nu=1/\kappa$. Let $m\ge2$, $a_i>0$ and $\beta=1-\sum_ia_i\ge0$. A law compatible with \eqref{eq:pool} exists if and only if
+\begin{equation}\label{eq:criterion}
+ \sum_{i=1}^m a_i^{\nu}>1 .
+\end{equation}
+If \eqref{eq:criterion} fails, every law satisfying \eqref{eq:cal} and \eqref{eq:pool} has $X_1=\dots=X_m$ almost surely, and if also $\beta>0$ all reports equal $\pi$. When \eqref{eq:criterion} holds, one may take $\pi=1/2$, the posterior differs from every report, and removing any single expert changes the posterior with positive probability. For $m=2$ every prescribed prior $\pi\in(0,1)$ is attainable by a law whose reports have a joint density positive almost everywhere on $(0,1)^2$ and differ almost surely. For the logit and probit links no compatible law exists, for any positive weights with $\sum_ia_i\le1$.
+\end{theorem}
+
+With weights summing to one ($\beta=0$), condition \eqref{eq:criterion} holds exactly when $\nu<1$, that is, for Student scales with fewer than one degree of freedom and for Kaniadakis scales with $\kappa>1$. With positive prior weight the threshold depends on the weights. If the expert weight $1-\beta$ is split equally among $m$ experts, \eqref{eq:criterion} reads
+\begin{equation}\label{eq:ccrit}
+ \beta<\beta_{\rm crit}=1-m^{1-1/\nu}\qquad(\nu<1).
+\end{equation}
+For example, at $\nu=1/2$ two equally weighted experts can disagree whenever the prior carries less than half of the weight, and four experts whenever it carries less than three quarters. Equal division of the expert weight is the most permissive allocation, by concavity of $x\mapsto x^\nu$. As $m\to\infty$, $\beta_{\rm crit}\to1$: a large panel can be pooled exactly while the decision maker keeps almost all the weight on the prior. With two experts and the prior each weighted $1/3$, the critical index is $\nu=\log2/\log3$; on the Kaniadakis scale this is $\kappa=\log3/\log2$, and the equality case belongs to the impossibility side.
+
+\paragraph{Roadmap.} Section~\ref{sec:setting} fixes notation and proves the path lemma on which every construction rests. Section~\ref{sec:examples} gives the exact examples. Section~\ref{sec:rigid} proves the obstructions and verifies their hypotheses for the Student and Kaniadakis scales. Section~\ref{sec:construct} constructs compatible laws, and Section~\ref{sec:classify} assembles the proof of Theorem~\ref{thm:main} and the asymmetric-tail theorem. Section~\ref{sec:bounded} treats bounded scales, and Section~\ref{sec:prior} the prior and diagonal fixed points. Section~\ref{sec:discussion} summarises the status of the 1995 questions and states what remains open.
+
+\section{Setting and the path lemma}\label{sec:setting}
+This section fixes notation, reduces compatibility to two calibration identities and proves the balance lemma used in all constructions.
+
+\paragraph{Notation.} Throughout, $G=g^{-1}:\RR\to(0,1)$ is the inverse link. It is a continuous, strictly increasing distribution function onto $(0,1)$; for Student links $G=F_\nu$. Transformed reports are $U_i=g(X_i)$. When $G$ is differentiable we write $G'$ for its density, and in tail calculations $S=1-G$ for its upper tail. The odds of $p\in(0,1)$ are $\Odds(p)=p/(1-p)$. The \emph{odds-scale link} is
+\[
+ H(t)=g\Big(\frac{t}{1+t}\Big)\quad(t>0),\qquad\text{so that}\qquad g(p)=H(\Odds(p)).
+\]
+For the log-odds link $H=\log$; for the Kaniadakis link $H=\ln_\kappa$. The \emph{lower} odds-scale link is $H_-(t)=-g(1/(1+t))$; it is the odds-scale link of the complementary problem $(1-D,1-X_1,\dots,1-X_m)$ with link $p\mapsto-g(1-p)$, which satisfies a pool of the same form \eqref{eq:pool}. Statements about the upper tail therefore transfer to the lower tail.
+
+\paragraph{Reduction to calibration.} Let $\Psi$ be a measurable function of the reports with values in $(0,1)$. If $\E[\Psi\mid X_i]=X_i$ for every $i$, draw $D$ given the reports as a Bernoulli variable with mean $\Psi$. Then $\E[D\mid X_1,\dots,X_m]=\Psi$ and each report is calibrated. Conversely, if $Z=\Psi$ and the reports are calibrated, the tower property gives $\E[\Psi\mid X_i]=X_i$. Constructions therefore need only a law of the reports satisfying
+\begin{equation}\label{eq:moment}
+ \E[(\Psi-X_i)\varphi(X_i)]=0\quad\text{for bounded measurable }\varphi,\qquad i=1,\dots,m.
+\end{equation}
+These identities are linear in the law of the reports, so mixtures of compatible laws for the same rule $\Psi$ are compatible. Joint laws of calibrated reports are the \emph{coherent distributions} studied for their extremal disagreement \cite{BP,Cichomski}; here the extra constraint is a prescribed posterior surface.
+
+\paragraph{Paths.} All constructions place report pairs on the edges of a path whose vertices alternate between the two experts.
+
+\begin{lemma}[Balance on a path]\label{lem:path}
+Let $(x_j)_{j\in J}\subset(0,1)$ be strictly increasing, where $J$ is a set of consecutive integers, and let $z_j\in(x_j,x_{j+1})$ for each edge $(j,j+1)$. Give the even vertices to expert~1 and the odd vertices to expert~2. On edge $j$ the two experts report its endpoints and the posterior is $z_j$. Edge masses $w_j>0$ make both experts calibrated if and only if every vertex has two incident edges and
+\begin{equation}\label{eq:balance}
+ w_{j-1}(x_j-z_{j-1})=w_j(z_j-x_j)
+\end{equation}
+at every vertex $j$. When $J=\ZZ$, the masses are determined up to a common factor by \eqref{eq:balance}, and a probability law exists if and only if they are summable.
+\end{lemma}
+\begin{proof}
+The owner of vertex $j$ reports $x_j$ exactly on edges $j-1$ and $j$. Calibration at $x_j$ says that the mass-weighted mean of the posteriors on these edges is $x_j$, which is \eqref{eq:balance}. A vertex with only one incident edge would have posterior $z\ne x_j$ with probability one given its report. Given one mass, \eqref{eq:balance} determines the others.
+\end{proof}
+
+Path-supported laws of this kind are also used by Arieli et al.\ \cite[proof of Thm.~4]{Arieli}, who characterise which joint laws of posteriors can arise from some information structure. Their question fixes the law of the reports. Here the posterior surface is fixed, and the question is whether any law of the reports implements it.
+
+\section{Two exact examples}\label{sec:examples}
+This section gives two explicit laws that refute the normalised conjecture on countable spaces. Both can be checked by hand; the accompanying script \texttt{check\_exact.py} checks them in exact rational arithmetic.
+
+\begin{example}[A smooth heavy-tailed link, equal weights]\label{ex:heavy}
+Let $G(t)=1-\tfrac12(1+t)^{-1/2}$ for $t\ge0$ and $G(-t)=1-G(t)$. Its tails decay with index $\nu=1/2$. For $k\ge0$ put $u_k=49^k-1$, so that the vertices are
+\[
+ x_k=G(u_k)=1-\frac1{2\cdot7^k},\qquad x_{-k}=1-x_k .
+\]
+Give probability $w_k=2^{-k-2}$ to the edge joining $x_k$ and $x_{k+1}$ and the same probability to its mirror image about $1/2$. Choose an edge and hand its endpoints to the two experts in random order. On the upper edge $k$ the posterior is the equal-weight pool
+\[
+ z_k=G\big((u_k+u_{k+1})/2\big)=1-\frac1{10\cdot7^k},
+\]
+since $1+(u_k+u_{k+1})/2=25\cdot49^k$. Mirror edges get the mirror posteriors.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+Upper edge $k$&Lower report&Upper report&Posterior&Edge probability\\\midrule
+0&$1/2$&$13/14$&$9/10$&$1/4$\\
+1&$13/14$&$97/98$&$69/70$&$1/8$\\
+2&$97/98$&$685/686$&$489/490$&$1/16$\\\bottomrule
+\end{tabular}
+\end{center}
+The total mass is $2\sum_{k\ge0}2^{-k-2}=1$. A report $x_k$ with $k\ge1$ comes from edge $k-1$ or edge $k$, with conditional probabilities $2/3$ and $1/3$, and
+\[
+ \tfrac13(2z_{k-1}+z_k)=1-\frac{15}{30\cdot7^k}=x_k .
+\]
+By symmetry the same holds below $1/2$, and the two central edges balance the report $1/2$. Both experts are calibrated, the prior is $1/2$, and on every edge the posterior lies strictly between the two reports, so deleting either expert changes the posterior. The infinite support is essential: truncating the path leaves a terminal report with one incident edge, which cannot be calibrated.
+
+On level $k$ the reports differ by $(3/7)7^{-k}$, and the two mirror edges at level $k$ have total probability $2^{-k-1}$, so $\E|X_1-X_2|=3/13$. Under Brier loss, replacing $Z$ by the arithmetic mean $P=(X_1+X_2)/2$ costs $\E(P-Z)^2=169/9700$ in expected loss.
+\end{example}
+
+\begin{example}[A bounded link, and every coefficient triple]\label{ex:bounded}
+On the upper half put, for $n\ge0$,
+\[
+ x_n=1-2^{-n-1},\quad \Delta_n=x_{n+1}-x_n=2^{-n-2},\quad q_n=x_n+\tfrac45\Delta_n,\quad p_n=2^{-n-2},
+\]
+and reflect: $x_{-n}=1-x_n$, $q_{-n-1}=1-q_n$, $p_{-n-1}=p_n$. Edge $n$ joins $x_n$ and $x_{n+1}$, has probability $p_n$ and posterior $q_n$; the expert with the even-indexed endpoint is expert~1. Since $p_{n-1}=2p_n$ and $\Delta_{n-1}=2\Delta_n$, the balance \eqref{eq:balance} holds at every positive vertex, and the two central edges balance $1/2$. The first rows are $(1/2,3/4;\,7/10;\,1/4)$, $(3/4,7/8;\,17/20;\,1/8)$ and $(7/8,15/16;\,37/40;\,1/16)$ for (lower report, upper report; posterior; probability).
+\end{example}
+
+\begin{proposition}\label{prop:bounded}
+The law of Example~\ref{ex:bounded} is compatible with an equal-weight pool whose link is an increasing homeomorphism of $[0,1]$. For every triple $a,b,\beta>0$ with $a+b+\beta=1$, the same law is compatible with $h(Z)=a\,h(X_1)+b\,h(X_2)+\beta\,h(\pi)$ for some continuous strictly increasing link $h:(0,1)\to\RR$.
+\end{proposition}
+\begin{proof}
+For the first claim prescribe $g(x_n)=x_n$ and $g(q_n)=(x_n+x_{n+1})/2$ for $n\in\ZZ$, interpolate linearly, and fix $0$ and $1$. The prescribed points are strictly ordered and accumulate only at $0$ and $1$, so $g$ is an increasing homeomorphism, and the equal-weight pool equals $q_n$ on every edge.
+
+For the second claim choose $R>1/\min(a,b)$ and prescribe $h(x_n)=R^n-1$ for $n\ge0$. On upper edge $n$ prescribe $h(q_n)=a\,h(X_1)+b\,h(X_2)$, with the reports labelled as in the example. This value exceeds $h(x_n)$, because the upper endpoint has coefficient at least $\min(a,b)$ and $h(x_{n+1})>R\,h(x_n)$ when $n\ge1$ (and $h(x_1)>0=h(x_0)$). It is below $h(x_{n+1})$ because $a+b<1$. Interpolate linearly and set $h(1-x)=-h(x)$. Reflection preserves the parity of vertices, hence the expert labels, and $h(\pi)=h(1/2)=0$, so the three-term identity holds on every edge.
+\end{proof}
+
+The link $h$ is unbounded in both directions. This is necessary: by Lemma~\ref{lem:bounded} below, a compatible pool with positive prior weight must have transformed reports unbounded above and below. The bounded link $g$ in the first claim is irregular near $0$ and $1$; Section~\ref{sec:bounded} shows how much regularity a bounded link can have.
+
+\section{Obstructions}\label{sec:rigid}
+This section proves the two obstructions. The first uses concavity of the link on the whole odds scale and applies to every weight vector. The second uses only one tail of the scale and needs a positive prior weight. At the end we verify the hypotheses for the Student and Kaniadakis scales.
+
+\paragraph{An odds martingale.} Let $\Prob_0=\Prob(\cdot\mid D=0)$ with expectation $\E_0$. For a calibrated report $X_i$ and bounded measurable $\varphi\ge0$,
+\[
+ \E\big[(1-D)\Odds(X_i)\varphi(X_i)\big]=\E\big[(1-X_i)\Odds(X_i)\varphi(X_i)\big]=\E[X_i\varphi(X_i)],
+\]
+by monotone convergence if $\Odds(X_i)$ is unbounded. The same calculation with $Z$ in place of $X_i$ and conditioning on all reports gives $\E[(1-D)\Odds(Z)\varphi(X_i)]=\E[Z\varphi(X_i)]=\E[X_i\varphi(X_i)]$. Hence, writing $T=\Odds(Z)$ and $T_i=\Odds(X_i)$,
+\begin{equation}\label{eq:oddsmart}
+ \E_0[T\mid X_i]=T_i,\qquad \E_0T=\E_0T_i=\Odds(\pi)<\infty .
+\end{equation}
+On the $\sigma$-field of the reports, $\Prob_0$ has density $(1-Z)/(1-\pi)>0$ with respect to $\Prob$, so the two measures have the same null sets there.
+
+\begin{lemma}[Concavity on the odds scale]\label{lem:concave}
+If $H$ is strictly concave on $(0,\infty)$, every law satisfying \eqref{eq:cal} and \eqref{eq:pool} has $X_1=\dots=X_m$ almost surely, and all reports equal $\pi$ if $\beta>0$. This holds for every vector of positive weights.
+\end{lemma}
+\begin{proof}
+Treat the constant $\pi$ as an extra calibrated report with weight $\beta$. Since $H^{-1}$ is strictly convex, \eqref{eq:pool} gives $T\le\sum_ia_iT_i+\beta\,\Odds(\pi)$, strictly unless all reports with positive weight coincide. By \eqref{eq:oddsmart} both sides have $\E_0$-mean $\Odds(\pi)$, so equality holds $\Prob_0$-almost surely, hence $\Prob$-almost surely.
+\end{proof}
+
+For the log-odds link $H=\log$ is strictly concave, so the geometric pool never allows disagreement under \eqref{eq:pool}. For the identity link $H(t)=t/(1+t)$ is also strictly concave, which recovers the calibration part of \cite[Thm.~2.1]{RG}; a prior term is covered in the same way (Section~\ref{sec:discussion}). The restriction $\sum_ia_i\le1$ matters. With weights summing to more than one, log-odds pools can be exact: for experts whose information is conditionally independent given the event, the posterior log-odds is the sum of the experts' log-odds minus $m-1$ times the prior log-odds, the multiplicative pool discussed by Zhang \cite[\S5]{Zhang}.
+
+\begin{lemma}[Bounded scores and a positive prior weight]\label{lem:bounded}
+Suppose $\beta>0$, \eqref{eq:cal} and \eqref{eq:pool} hold, and $\esssup Z<1$. Then every report equals $\pi$ almost surely.
+\end{lemma}
+\begin{proof}
+Let $q^*=\esssup Z<1$. Since $X_i=\E[Z\mid X_i]$, every report is at most $q^*$. Let $x^*=\max_i\esssup X_i\le q^*$. By \eqref{eq:pool} and monotonicity, $g(Z)\le(1-\beta)g(x^*)+\beta g(\pi)$ almost surely, so $g(x^*)\le g(q^*)\le(1-\beta)g(x^*)+\beta g(\pi)$. Hence $x^*\le\pi$. Each report is at most $\pi$ and has mean $\pi$, so it equals $\pi$.
+\end{proof}
+
+By symmetry, $\operatorname{ess\,inf}Z>0$ has the same consequence. Hence a compatible law with $\beta>0$ must have transformed reports unbounded in both directions.
+
+\begin{theorem}[One-tail obstruction]\label{thm:tailrigid}
+Suppose $\beta>0$ and that a law satisfies \eqref{eq:cal} and \eqref{eq:pool}. Suppose that, for some $t_0>0$, one of the following holds on $[t_0,\infty)$:
+\begin{enumerate}[label=(\alph*)]
+\item $H$ is concave; or
+\item $H$ is twice differentiable, convex, and $t\,H''(t)\le(\kappa-1)H'(t)$ for some $\kappa>1$, and $\sum_ia_i^{1/\kappa}\le1$.
+\end{enumerate}
+Then every report equals $\pi$ almost surely. The same conclusion holds if (a) or (b) holds for the lower odds-scale link $H_-$.
+\end{theorem}
+\begin{proof}
+Fix $M\ge t_0$ with $M>\Odds(\pi)$, and put $\psi(s)=H(M+s)-H(M)$ for $s\ge0$ and $s_i=(T_i-M)_+$. The function $\psi$ is strictly increasing with $\psi(0)=0$, and $H(T_i)-H(M)\le\psi(s_i)$ for each $i$. On the event $\{T>M\}$, \eqref{eq:pool} gives
+\[
+ \psi(T-M)=\sum_ia_i\{H(T_i)-H(M)\}+\beta\{H(\Odds(\pi))-H(M)\}<\sum_ia_i\psi(s_i),
+\]
+the strict inequality coming from $\beta>0$ and $\Odds(\pi)<M$.
+
+In case (a), $\psi$ is concave with $\psi(0)=0$, so Jensen's inequality with weights $a_1,\dots,a_m,\beta$ gives $\sum_ia_i\psi(s_i)\le\psi(\sum_ia_is_i)$. Put $u_i=a_i$; then $\sum_iu_i=1-\beta<1$.
+
+In case (b), $\psi$ is convex with $\psi(0)=0$ and hence superadditive. We claim that $\psi(s)/s^\kappa$ is nonincreasing. Let $\Delta(x)=\kappa\{H(x)-H(M)\}-(x-M)H'(x)$ for $x\ge M$. Then $\Delta(M)=0$ and
+\[
+ \Delta'(x)=(\kappa-1)H'(x)-(x-M)H''(x)\ge(\kappa-1)H'(x)-xH''(x)\ge0,
+\]
+using $H''\ge0$ and $0\le x-M\le x$. Thus $s\psi'(s)\le\kappa\psi(s)$, which is the claim. For $0<u\le1$ it gives $\psi(us)\ge u^\kappa\psi(s)$. With $u_i=a_i^{1/\kappa}$ we obtain $a_i\psi(s_i)\le\psi(u_is_i)$, and superadditivity gives $\sum_ia_i\psi(s_i)\le\psi(\sum_iu_is_i)$. Here $\sum_iu_i\le1$ by hypothesis.
+
+In both cases, since $\psi$ is strictly increasing, $T-M<\sum_iu_is_i$ on $\{T>M\}$, and trivially $(T-M)_+\le\sum_iu_is_i$ elsewhere. The function $x\mapsto(x-M)_+$ is convex, so \eqref{eq:oddsmart} and conditional Jensen give $\E_0s_i\le\E_0(T-M)_+<\infty$. If $\Prob_0(T>M)>0$, then
+\[
+ \E_0(T-M)_+<\sum_iu_i\E_0s_i\le\Big(\sum_iu_i\Big)\E_0(T-M)_+\le\E_0(T-M)_+ ,
+\]
+a contradiction. Hence $T\le M$ almost surely under $\Prob_0$, and so under $\Prob$. Thus $Z\le M/(1+M)<1$, and Lemma~\ref{lem:bounded} completes the proof. For the lower tail apply the argument to the complementary problem.
+\end{proof}
+
+The hypotheses can be read off the density of $G$. Suppose $G$ has a positive, continuously differentiable density $G'$ on $[u_0,\infty)$, and define the \emph{tail curvature}
+\[
+ \rho(u)=-\frac{S(u)\,G''(u)}{G'(u)^2},\qquad S=1-G .
+\]
+
+\begin{lemma}[Tail curvature]\label{lem:rho}
+Put $t=\Odds(G(u))$. Then $H''(t)$ has the sign of $\rho(u)-2$, and
+\[
+ t\,H''(t)/H'(t)=G(u)\{\rho(u)-2\}.
+\] Consequently condition~(a) of Theorem~\ref{thm:tailrigid} holds if $\rho\le2$ on $[u_0,\infty)$, and condition~(b) holds with $\kappa>1$ if $2\le\rho\le1+\kappa$ on $[u_0,\infty)$. If $G'$ is positive and continuously differentiable on all of $\RR$ and $\rho<2$ at every $u\in\RR$, then $H$ is strictly concave on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+With $t=G/S$ we have $dt/du=G'/S^2$, so $H'(t)=S^2/G'$. Differentiating $\log(S^2/G')$ in $u$ gives $-2G'/S-G''/G'=(G'/S)(\rho-2)$, which has the sign of $\rho-2$. Multiplying by $du/dt=S^2/G'$ and by $t=G/S$ gives $t\,(\log H')'(t)=G(\rho-2)$. Since $0<G<1$, the condition $2\le\rho\le1+\kappa$ gives $0\le G(\rho-2)\le\kappa-1$.
+\end{proof}
+
+\begin{lemma}[Student scales]\label{lem:student}
+Let $G=F_\nu$ with density $f_\nu(u)\propto(1+u^2/\nu)^{-(\nu+1)/2}$. Then $\rho\le0$ for $u\le0$, $\rho(u)<1+1/\nu$ for $u>0$, and $\rho(u)\to1+1/\nu$ as $u\to\infty$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item for $\nu\ge1$, $H$ is strictly concave on $(0,\infty)$;
+\item for $\nu<1$, condition (b) of Theorem~\ref{thm:tailrigid} holds with $\kappa=1/\nu$ for both tails.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $f=f_\nu$ and $S=1-F_\nu$. Then $f'(u)=-(\nu+1)uf(u)/(\nu+u^2)$, which is nonnegative for $u\le0$, so $\rho\le0$ there. For $s>0$ a direct differentiation gives
+\[
+ \frac{d}{ds}\Big(\frac{\nu+s^2}{s}f(s)\Big)=-\nu(1+s^{-2})f(s).
+\]
+The bracket tends to zero at infinity, so integrating over $[s,\infty)$ gives $(\nu+s^2)f(s)/s=\nu\int_s^\infty(1+x^{-2})f(x)\,dx>\nu S(s)$. Hence
+\[
+ \rho(s)=\frac{S(s)}{f(s)}\cdot\frac{(\nu+1)s}{\nu+s^2}<\frac{\nu+1}{\nu}.
+\]
+By l'H\^opital's rule $S(s)/(sf(s))\to1/\nu$, because the derivative of $sf(s)$ is $f(s)\{1-(\nu+1)s^2/(\nu+s^2)\}\sim-\nu f(s)$; and $(\nu+1)s^2/(\nu+s^2)\to\nu+1$. Thus $\rho\to(\nu+1)/\nu$. If $\nu\ge1$ then $\rho<2$ everywhere and Lemma~\ref{lem:rho} gives (i). If $\nu<1$ the limit exceeds $2$, so $2\le\rho<1+1/\nu$ on some $[u_0,\infty)$, giving (ii) for the upper tail; the lower tail follows by symmetry of $F_\nu$.
+\end{proof}
+
+\begin{lemma}[Kaniadakis scales]\label{lem:kaniadakis}
+For $0<\kappa\le1$, $H=\ln_\kappa$ is strictly concave on $(0,\infty)$. For $\kappa>1$, condition (b) of Theorem~\ref{thm:tailrigid} holds on $[t_\kappa,\infty)$ with $t_\kappa=((\kappa+1)/(\kappa-1))^{1/(2\kappa)}$, for both tails.
+\end{lemma}
+\begin{proof}
+Here $H'(t)=\frac12(t^{\kappa-1}+t^{-\kappa-1})>0$ and $H''(t)=\frac12\{(\kappa-1)t^{\kappa-2}-(\kappa+1)t^{-\kappa-2}\}$. For $\kappa\le1$ both terms of $H''$ are nonpositive and the second is negative. For $\kappa>1$, $H''\ge0$ exactly when $t\ge t_\kappa$, and
+\[
+ tH''(t)=\tfrac12\{(\kappa-1)t^{\kappa-1}-(\kappa+1)t^{-\kappa-1}\}\le(\kappa-1)H'(t).
+\]
+Since $g_\kappa(1-p)=-g_\kappa(p)$, the lower odds-scale link equals $H$.
+\end{proof}
+
+For the probit link, $G=\Phi$ and $\rho(u)=uS(u)/\phi(u)<1$ for $u>0$ by the Mills-ratio bound $uS(u)<\phi(u)$, while $\rho\le0$ for $u\le0$. Lemma~\ref{lem:rho} and Lemma~\ref{lem:concave} then exclude disagreement for every positive weight vector. The same holds for the logit link. This complements the probit example of Gneiting and Ranjan \cite[Ex.~3.5]{GR}, whose weights exceed one.
+
+\begin{remark}
+For Student scales a second, global proof of the $\beta>0$ case is available. It uses the convexity of $F_\nu^{-1/\nu}$ on the whole line, which is part of the bi-$s^*$-concavity of Student laws \cite[Ex.~1]{LMW}, together with the strict Minkowski inequality in $\ell_{1/\nu}$ applied to $1/Z$ under $\Prob(\cdot\mid D=1)$. Theorem~\ref{thm:tailrigid} needs only tail information, which is why it extends to Kaniadakis scales: for them $u\mapsto G(u)^{-\kappa}$ is not convex on the whole line.
+\end{remark}
+
+\section{Constructions}\label{sec:construct}
+This section builds compatible laws. Its hypotheses concern only the tails of $G$. We say that the upper tail of $G$ has \emph{index} $\nu_+>0$ if $S$ is regularly varying,
+\begin{equation}\label{eq:rv}
+ \frac{S(cu)}{S(u)}\to c^{-\nu_+}\quad(u\to\infty)\quad\text{for every }c>0,
+\end{equation}
+and the lower tail has index $\nu_->0$ if $G(-cu)/G(-u)\to c^{-\nu_-}$. Both Student and Kaniadakis scales qualify, with $\nu_\pm=\nu$: integrating the Student density gives $S(u)\sim C_\nu u^{-\nu}$, and for the Kaniadakis scale $S(u)=1/(1+H^{-1}(u))\sim(2\kappa u)^{-1/\kappa}$. A fixed additive shift of the argument does not change the limits in \eqref{eq:rv}. Also, if $c_u\to c>0$, monotonicity of $S$ brackets $S(c_uu)/S(u)$ between the limits for $c\pm\epsilon$, so \eqref{eq:rv} holds along such multipliers.
+
+We work in \emph{centred coordinates}. Given a target prior $\pi_*$, put $h=g(\pi_*)$ and write each transformed report as $h+y$. Since $\sum_ia_i+\beta=1$, the pool \eqref{eq:pool} with $\pi=\pi_*$ becomes linear without intercept: the posterior of reports $h+y_1,\dots,h+y_m$ is $G(h+\sum_ia_iy_i)$. The actual prior of a constructed law need not equal $\pi_*$; Theorem~\ref{thm:prescribed} adjusts it.
+
+\paragraph{Mass ratios in the tail.} Consider an upward path of two alternating experts with weights $d,e>0$, $d+e\le1$, whose centred vertices grow by factors tending to $R>1$. At a vertex $y$ owned by the expert with weight $d$, the neighbouring edges have centred posteriors $(d+e/R_-)y$ and $(d+eR_+)y$ with $R_\pm\to R$. By \eqref{eq:balance} and \eqref{eq:rv}, the ratio of the outgoing to the incoming edge mass tends to
+\begin{equation}\label{eq:Q}
+ Q_R(d,e)=\frac{(d+e/R)^{-\nu}-1}{1-(d+eR)^{-\nu}},
+\end{equation}
+with $\nu=\nu_+$: divide $S((d+e/R_-)y)-S(y)$ and $S(y)-S((d+eR_+)y)$ by $S(y)$. Two steps multiply the mass by a factor tending to $Q_R(a,b)Q_R(b,a)$, and
+\begin{equation}\label{eq:twostep}
+ \lim_{R\to\infty}Q_R(a,b)Q_R(b,a)=(a^{-\nu}-1)(b^{-\nu}-1)<1\iff a^\nu+b^\nu>1 .
+\end{equation}
+Downward paths behave in the same way with $\nu_-$.
+
+\begin{proposition}[Two rays from a planar seed]\label{prop:tworay}
+Let $m=2$, $a,b>0$, $a+b\le1$, and let $G$ have a continuous positive density and tail indices $\nu_\pm$ with $a^{\nu_+}+b^{\nu_+}>1$ and $a^{\nu_-}+b^{\nu_-}>1$. Fix $h\in\RR$. There is a law of reports $(X_1,X_2)$ with a joint density positive almost everywhere on $(0,1)^2$, with $X_1\ne X_2$ almost surely, whose posterior function is $\Psi(x_1,x_2)=G\big(h+a(g(x_1)-h)+b(g(x_2)-h)\big)$, and which satisfies \eqref{eq:moment}.
+\end{proposition}
+\begin{proof}
+\emph{Layout.} A \emph{seed} edge carries centred reports $(y_1,y_2)=(u,v)$, drawn independently from the standard normal law, for experts 1 and 2. Its centred posterior is $s=au+bv$. With probability one $u\ne v$ and $s$ differs from both. From each seed endpoint $t\in\{u,v\}$ we attach a separate \emph{ray}: a sequence of edges moving away in direction $\sigma_t=\operatorname{sign}(t-s)$, whose vertices alternate between the two experts, starting with the expert who does not own $t$. Put $B=2+|u|+|v|$ and let the outer vertices of the ray at $t$ be
+\[
+ y_{t,j}=\sigma_tBR^jJ_{t,j},\qquad j\ge1,
+\]
+where the $J_{t,j}$ are independent and uniform on $[1,1+1/(j+2)]$, independent of $(u,v)$, and $R$ is a constant fixed below. The seed edge has raw mass one. Every edge on a ray gets its mass from \eqref{eq:balance}, and all masses are then divided by their sum.
+
+\emph{Choice of $R$.} By \eqref{eq:twostep} we can choose $R>4/\min(a,b)$ so large that $Q_R(a,b)Q_R(b,a)<1$ both for $\nu=\nu_+$ and for $\nu=\nu_-$.
+
+\emph{Interlacing.} Successive outer vertices have magnitude ratio $RJ_{t,j+1}/J_{t,j}>R/2$. On an outer edge with weights $c,c'$ on its inner and outer vertices, the centred posterior $c\,y+c'y'$ has magnitude above $|y|$ because $c'R/2>1-c$, and below $|y'|$ because $c\le1-c'$ and $|y|<|y'|$. On the first ray edge, let $d$ be the weight of $t$ and $e$ the other weight. Its posterior is $dt+ey_{t,1}$, and
+\[
+ \sigma_t\{dt+ey_{t,1}-t\}=eBRJ_{t,1}-(1-d)\sigma_tt\ge eBR-|t|>0,
+\]
+since $eR>4$ and $B>|t|$; it also falls short of $y_{t,1}$ because $d\le1-e$ and $|t|<B$. So every posterior lies strictly between the reports of its edge.
+
+\emph{Balance and summability.} At a seed endpoint $t$ the seed residual $G(h+s)-G(h+t)$ and the first-ray residual have opposite signs, so a unique positive first-ray mass balances them; later masses follow from \eqref{eq:balance}. On each ray the two-step mass ratio tends to $Q_R(a,b)Q_R(b,a)$ with $\nu=\nu_+$ (upward rays) or $\nu=\nu_-$ (downward rays), because the vertex ratios tend to $R$ and centring only shifts arguments. Both products are below one, so each ray has a finite total mass. The two rays use distinct vertices almost surely, even when they move in the same direction, because their jitters are independent and continuous. Every vertex therefore balances, and normalisation gives a probability law conditional on $(u,v,J)$. All masses are measurable functions of $(u,v,J)$, since they are defined by recurrences and countable sums.
+
+\emph{Mixing and density.} Averaging over $(u,v,J)$ preserves \eqref{eq:moment}, because the posterior is the same function $\Psi$ in every component. Each fixed edge, before it is selected, has an absolutely continuous pair of endpoints: an outer edge has two independent jittered vertices given $(u,v)$, and a first ray edge has the continuous seed coordinate and a fresh jitter. Selection with a measurable probability preserves null sets, and there are countably many edges, so the report law is absolutely continuous. The seed edge has a positive density on the whole plane and positive selection probability, so every set of positive planar measure has positive probability. The map $y\mapsto G(h+y)$ preserves equivalence with Lebesgue measure. Reports differ almost surely because they differ on every edge.
+\end{proof}
+
+\begin{theorem}[Prescribed prior, two experts]\label{thm:prescribed}
+Under the hypotheses of Proposition~\ref{prop:tworay}, for every $\pi_*\in(0,1)$ there is a law compatible with \eqref{eq:pool} with prior $\pi=\pi_*$, reports that differ almost surely, and a report density positive almost everywhere on $(0,1)^2$.
+\end{theorem}
+\begin{proof}
+Put $h=g(\pi_*)$ and use the rule $\Psi$ of Proposition~\ref{prop:tworay}. By \eqref{eq:moment} and the reduction of Section~\ref{sec:setting}, it suffices to produce a report law for $\Psi$ with $\E X_1=\pi_*$, because then the event has prior $\pi_*$ and $\Psi$ is the pool \eqref{eq:pool} with $\pi=\pi_*$. Mixtures of laws for $\Psi$ are again laws for $\Psi$. We construct two absolutely continuous laws $\mu_\uparrow,\mu_\downarrow$ for $\Psi$ with $\E X_1$ above and below $\pi_*$. Mixing each with a small amount of the law $\mu_0$ of Proposition~\ref{prop:tworay} keeps the strict bracketing, and a convex combination then has mean exactly $\pi_*$ and a density positive almost everywhere.
+
+\emph{Case $\beta>0$.} Replace the normal seed by a seed with a joint density on a small square around $(t_0,t_0)$ with $t_0>0$ large. If the side of the square is small compared with $\beta t_0$, then $bv<(1-a)u$ and $au<(1-b)v$, that is $s=au+bv<\min(u,v)$, so both rays move upwards and every centred report is positive. Every report therefore exceeds $G(h)=\pi_*$, and so does $\E X_1$. The mirror-image seed around $(-t_0,-t_0)$ gives a mean below $\pi_*$. The proof of Proposition~\ref{prop:tworay} applies unchanged, except that positivity of the density is not needed for these two components.
+
+\emph{Case $\beta=0$.} Fix $t_0\in\RR$ and take seed coordinates $u=t_0-\epsilon U$, $v=t_0+\epsilon V$ with $U,V$ independent and uniform on $[1,2]$, and $0<\epsilon<1/4$. Since $a+b=1$, the seed posterior lies strictly between $u$ and $v$, so the two rays move in opposite directions. Use the ray scale $B=3+|t_0|$ for all such $\epsilon$, and condition on the jitters. As $\epsilon\downarrow0$, both seed residuals tend to zero, while the residual of each first ray edge at its seed endpoint tends to a nonzero limit; hence both first ray masses, relative to the seed mass one, tend to zero. The ratio of the second to the first ray mass has a finite limit, by strict interlacing, and the remaining masses on each ray depend only on the fixed outer vertices and have a finite sum relative to the second mass. So the normalised seed mass tends to one for every value of the jitters. Reports lie in $(0,1)$ and masses in $[0,1]$, so bounded convergence gives $\E X_1\to G(h+t_0)$. Choosing $t_0<0$ and then $t_0>0$ gives the two bracketing laws.
+\end{proof}
+
+\begin{theorem}[Finite panels]\label{thm:many}
+Let $m\ge2$, $a_i>0$, $A=\sum_ia_i\le1$ and $\beta=1-A$. Let $G$ be symmetric, $G(-u)=1-G(u)$, with upper tail index $\nu$. If $\sum_ia_i^\nu>1$ there is a law compatible with \eqref{eq:pool} with $\pi=1/2$. On every realised report vector the posterior lies strictly between two distinct reports and differs from every report, and deleting any one expert changes the posterior with positive probability.
+\end{theorem}
+\begin{proof}
+\emph{Layout.} Put $u_0=0$, $u_k=R^k$ for $k\ge1$ and $x_k=G(u_k)$. An upper edge of \emph{type} $(k,j)$ is a report vector in which expert $j$ reports $x_{k+1}$ and all others report $x_k$. Its posterior is
+\[
+ z_{k,j}=G\big((A-a_j)u_k+a_ju_{k+1}\big).
+\]
+Choose $R>1$ with $R\min_ja_j>1$. Then $x_k<z_{k,j}<x_{k+1}$ for every $k\ge0$, using $A-a_j+a_j\le1$. Reflect the whole construction, complementing every report and posterior and keeping the same masses.
+
+\emph{Balance equations.} Write $w_{k,j}$ for the raw mass of type $(k,j)$ and $w_k$ for the column vector at level $k$. At the report $x_k$ with $k\ge1$, expert $i$ is the elevated expert on type $(k-1,i)$ and a non-elevated expert on types $(k,j)$ with $j\ne i$. Calibration of expert $i$ at $x_k$ is
+\[
+ w_{k-1,i}(x_k-z_{k-1,i})=\sum_{j\ne i}w_{k,j}(z_{k,j}-x_k),
+\]
+that is, $w_{k-1}=T_kw_k$ with $T_k(i,j)=(z_{k,j}-x_k)/(x_k-z_{k-1,i})$ for $j\ne i$ and $T_k(i,i)=0$.
+
+\emph{Tail limits.} Dividing both differences by $S(u_k)$ and using \eqref{eq:rv}, the off-diagonal entries of $T_k$ converge as $k\to\infty$ to
+\[
+ \frac{1-(A-a_j+a_jR)^{-\nu}}{(a_i+(A-a_i)/R)^{-\nu}-1},
+\]
+which tend to $L(i,j)=a_i^\nu/(1-a_i^\nu)$ as $R\to\infty$. Let $h_i=1-a_i^\nu>0$. Then
+\[
+ (h^{\mathsf T}L)_j=\sum_{i\ne j}a_i^\nu=h_j+\Big(\sum_ia_i^\nu-1\Big).
+\]
+The positive margin lets us fix a finite $R$, then $k_0\ge1$ and $\delta>0$, such that $h^{\mathsf T}T_k\ge(1+\delta)h^{\mathsf T}$ entrywise for all $k\ge k_0$.
+
+\emph{Limit extraction.} For $N\ge k_0$, put the all-ones vector at level $N$, apply $T_N,\dots,T_1$ backwards, and rescale all levels by one factor so that $\sum_jw^{(N)}_{0,j}=1$. Each $T_k$ has a positive minimum column sum, so the columns at levels below $k_0$ are bounded uniformly in $N$. The displayed inequality then gives $h^{\mathsf T}w^{(N)}_k\le(1+\delta)^{-(k-k_0+1)}h^{\mathsf T}w^{(N)}_{k_0-1}$ for $k_0\le k\le N$. A diagonal subsequence yields nonnegative limit columns $w_k$. At each fixed level the balance equations are finitely many linear identities, so they pass to the limit, as does $\sum_jw_{0,j}=1$. The geometric bound and $\min_ih_i>0$ make $\sum_{k,j}w_{k,j}$ finite. Normalise the upper and reflected edges by one common constant.
+
+\emph{The centre.} At the report $1/2$, each upper residual of expert $i$ cancels its reflected residual. The prior is $1/2$ by reflection, and strict interlacing gives the stated disagreement.
+
+\emph{Indispensability.} For $m\ge3$ every product $T_kT_{k+1}$ has positive entries: for any row and column some intermediate index differs from both. A limit column cannot vanish, since backward recursion would then force $w_0=0$. So every type has positive mass at level zero. On the upper and reflected central edges of type $i$, all other experts report $1/2$ but the posteriors differ, so deleting expert $i$ changes the posterior with positive probability. For $m=2$ the interlacing already shows this; some parity classes may carry no mass, which is harmless.
+\end{proof}
+
+\section{Proof of the main theorem, and asymmetric tails}\label{sec:classify}
+This section assembles Theorem~\ref{thm:main} from Sections~\ref{sec:rigid} and~\ref{sec:construct} and states the classification for two experts with general tails.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Both scales are symmetric, have smooth positive densities and have tail index $\nu$ in both tails (Section~\ref{sec:construct}).
+
+\emph{Sufficiency.} If \eqref{eq:criterion} holds, Theorem~\ref{thm:many} gives a compatible law with $\pi=1/2$ and the stated disagreement. For $m=2$, \eqref{eq:criterion} is $a^\nu+b^\nu>1$ in both tails, and Theorem~\ref{thm:prescribed} gives every prior with a density positive almost everywhere.
+
+\emph{Necessity with $\beta>0$.} If $\nu\ge1$ (Student) or $\kappa\le1$ (Kaniadakis), $H$ is strictly concave (Lemmas~\ref{lem:student} and~\ref{lem:kaniadakis}) and Lemma~\ref{lem:concave} gives consensus at $\pi$. Otherwise condition (b) of Theorem~\ref{thm:tailrigid} holds with $\kappa=1/\nu$, so $\sum_ia_i^\nu\le1$ forces every report to equal $\pi$.
+
+\emph{Necessity with $\beta=0$.} Then $\sum_ia_i=1$ and each $a_i<1$, so \eqref{eq:criterion} fails exactly when $\nu\ge1$. In that case $H$ is strictly concave and Lemma~\ref{lem:concave} gives consensus.
+
+\emph{Logit and probit.} Both have strictly concave $H$ (Section~\ref{sec:rigid}), so Lemma~\ref{lem:concave} applies to every weight vector.
+\end{proof}
+
+Necessity in Theorem~\ref{thm:tailrigid} uses one tail, but the prescribed-prior construction uses both: it needs components with means on either side of the prior. With positive prior weight the two requirements combine into a single criterion.
+
+\begin{theorem}[The lighter tail decides]\label{thm:asym}
+Let $m=2$, $a,b>0$ and $\beta=1-a-b>0$. Let $G$ have a positive continuous density, tail indices $\nu_+$ and $\nu_-$, and, for each tail, either concave odds-scale link near infinity (when that tail has index at least one) or condition (b) of Theorem~\ref{thm:tailrigid} with $\kappa=1/\nu_\pm$ (when the index is below one). Put $\nu^*=\max(\nu_+,\nu_-)$. A law compatible with \eqref{eq:pool} exists if and only if
+\[
+ a^{\nu^*}+b^{\nu^*}>1 ,
+\]
+and then every prior in $(0,1)$ is attainable with a report density positive almost everywhere.
+\end{theorem}
+\begin{proof}
+Since $a,b<1$, $a^\nu+b^\nu$ decreases in $\nu$, so the displayed condition is equivalent to $a^{\nu_\pm}+b^{\nu_\pm}>1$ for both signs. If it holds, Theorem~\ref{thm:prescribed} applies. If it fails for the upper tail, then either that tail has index at least one and its odds-scale link is concave near infinity, or condition (b) holds with $a^{1/\kappa}+b^{1/\kappa}=a^{\nu_+}+b^{\nu_+}\le1$. In both cases Theorem~\ref{thm:tailrigid} forces consensus at $\pi$. The lower tail is handled by the complementary problem.
+\end{proof}
+
+For example, a smooth distribution function that agrees with $F_{1/2}$ on $[1,\infty)$ and with $F_{1/3}$ on $(-\infty,-1]$ satisfies these hypotheses by Lemma~\ref{lem:student}, and the criterion is $\sqrt a+\sqrt b>1$: the heavier lower tail alone would permit more. With $\beta=0$ tail conditions do not suffice, and necessity needs a global shape condition such as Lemma~\ref{lem:concave}. For example, take the equal-weight link of Theorem~\ref{thm:osgood} below, which is the identity outside $(1/4,3/4)$ up to rescaling, and extend it to an increasing $C^1$ distribution function on $\RR$ with logistic tails; the reports of that construction stay in the middle of the scale, so a compatible law exists although both tails are light.
+
+\section{Bounded scales}\label{sec:bounded}
+This section asks how much regularity a link needs on a bounded part of the scale to force consensus. In this section all reports lie in a compact transformed interval $I=[\ell,r]$, and $G$ is continuously differentiable with $G'>0$ on $I$. The weights are positive and sum to one; a prior with positive weight can be included as a constant calibrated report. A \emph{modulus} is a continuous, nondecreasing, concave function $\omega$ on $[0,r-\ell]$ with $\omega(0)=0$ and $\omega(s)>0$ for $s>0$. Concavity makes $\omega(s)/s$ nonincreasing, and multiplying $\omega$ by a constant does not affect the integral below.
+
+\paragraph{A certificate.} Write $U_i=g(X_i)$ and $V=\sum_ia_iU_i$, and suppose $Z=G(V)$. For a positive bounded function $v$ on $I$ set
+\[
+ B_v(u,t)=v(u)\{G(t)-G(u)\}-v(t)G'(t)(t-u).
+\]
+Since $\sum_ia_i(V-U_i)=0$, calibration $\E[Z\mid U_i]=G(U_i)$ gives
+\begin{equation}\label{eq:certificate}
+ \E\sum_ia_iB_v(U_i,V)=0 .
+\end{equation}
+
+\begin{theorem}[Osgood threshold]\label{thm:osgood}
+Suppose $|\log G'(u)-\log G'(u')|\le C\,\omega(|u-u'|)$ on $I$. If $\int_{0+}ds/\omega(s)=\infty$, then $Z=G(V)$ forces $X_1=\dots=X_m$ almost surely, for every vector of positive weights summing to one.
+
+Conversely, for every modulus $\omega$ on $[0,1]$ with $\int_{0+}ds/\omega(s)<\infty$ and every $\eta>0$, there is an increasing $C^1$ diffeomorphism $g$ of $[0,1]$, equal to the identity near $0$ and $1$, with $\|g-\mathrm{id}\|_{C^1}<\eta$, such that $g'$, $(g^{-1})'$ and their logarithms have moduli bounded by constant multiples of $\omega$, and two calibrated experts disagree almost surely while their equal-weight $g$-pool is the posterior.
+\end{theorem}
+\begin{proof}
+\emph{Rigidity.} Absorb $C$ into $\omega$ and put $K=\max_IG'$. For small $\varepsilon>0$ define $r_\varepsilon$ on $I$ by
+\[
+ \int_\varepsilon^{r_\varepsilon(u)}\frac{ds}{s+\omega(s)}=u-\ell .
+\]
+Since $\omega(s)\ge s\,\omega(r-\ell)/(r-\ell)$, the divergence hypothesis makes the integral diverge at its lower end as $\varepsilon\downarrow0$; so $r_\varepsilon$ exists on $I$ for small $\varepsilon$ and $\max_Ir_\varepsilon\to0$. Take $v=1/r_\varepsilon$. Write $d=|t-u|$, $l=\min(u,t)$ and $\bar u=\max(u,t)$. If $d\ge r_\varepsilon(\bar u)$ and $d>0$, then
+\[
+ \log\frac{v(l)}{v(\bar u)}=\int_l^{\bar u}\Big(1+\frac{\omega(r_\varepsilon(s))}{r_\varepsilon(s)}\Big)ds\ge d+\omega(d).
+\]
+The secant slope of $G$ between $u$ and $t$ lies between $G'(t)e^{-\omega(d)}$ and $G'(t)e^{\omega(d)}$. Hence $B_v(u,t)\ge v(t)G'(t)d(e^d-1)$ if $u<t$ and $B_v(u,t)\ge v(t)G'(t)d(1-e^{-d})$ if $u>t$. Both lower bounds diverge as $\varepsilon\downarrow0$ at each fixed pair $u\ne t$. If $d<r_\varepsilon(\bar u)$, the only negative term in $B_v(u,t)$ has magnitude at most $Kv(\bar u)d\le K$. Also $B_v(t,t)=0$. Applying Fatou's lemma to $K+\sum_ia_iB_v(U_i,V)$ in \eqref{eq:certificate} shows $U_i=V$ almost surely for each $i$.
+
+\emph{Construction.} We prescribe $G$ on $[0,1]$. For large integers $j$ let $s_j$ be the least $s$ with $\omega(s)\ge1/j$; then $s_j\to0$, and
+\[
+ \sum_{j\ge K_0}s_j=\int_0^1\#\{j\ge K_0:s<s_j\}\,ds\le\int_0^{s_{K_0}}\frac{ds}{\omega(s)}\to0 .
+\]
+Set $h_j=\max(s_j,j^{-2})$, choose $K_0$ with $\sum_{j\ge K_0}h_j<1/4$, put $x_{K_0}=1/2$ and $x_{j+1}=x_j+h_j$. Take a smooth $\psi$ supported in $(0,1)$ with $\psi(1/2)=1$, and on $[x_j,x_{j+1}]$ set
+\[
+ G(u)=u+\frac{h_j}{j}\,\psi\Big(\frac{u-x_j}{h_j}\Big).
+\]
+Reflect by $G(1-u)=1-G(u)$ and put $G(u)=u$ elsewhere. On a cell $G'$ differs from $1$ by at most $\|\psi'\|_\infty/j$, and at the accumulation points the difference quotients tend to $1$, so $G\in C^1$; taking $K_0$ large gives $G'\ge1/2$ and makes $G$ and $g=G^{-1}$ close to the identity in $C^1$. For two points at distance $d$ in one cell, their derivatives differ by at most $C_\psi j^{-1}\min(1,d/h_j)\le C_\psi\omega(d)$, because $j^{-1}\le\omega(h_j)$ and $\omega$ is concave. For points in different cells insert the intervening endpoints, where $G'=1$. Since $G'\in[1/2,3/2]$, $\log G'$ has the same modulus up to a constant, and the inverse-function formula transfers the moduli to $g'$ and $\log g'$.
+
+On the edge $[x_j,x_{j+1}]$ the reports are its endpoints and the equal-weight pool is
+\[
+ z_j=G\big((x_j+x_{j+1})/2\big)=x_j+h_j(1/2+1/j).
+\]
+Let $q_{K_0}=1$, $q_{j+1}=q_j(1/2-1/j)/(1/2+1/j)$, and $w_j=q_j/\{h_j(1/2+1/j)\}$. Then $w_j(z_j-x_j)=q_j$ and $w_j(x_{j+1}-z_j)=q_{j+1}$, so \eqref{eq:balance} holds at every upper vertex. The bound $\log\{(1-y)/(1+y)\}\le-2y$ gives $q_j=O(j^{-4})$, and $h_j\ge j^{-2}$ makes the $w_j$ summable. Give each edge and its reflection mass proportional to $w_j$, assign its endpoints to the two experts in random order, and use posterior $z_j$ on the upper edge and $1-z_j$ on its reflection. Symmetry balances $x_{K_0}=1/2$, and the accumulation points carry no mass.
+\end{proof}
+
+For instance, $\omega(s)=s\log(e/s)$ satisfies the divergence condition near zero, so a link whose log-derivative is Lipschitz, or merely has this modulus, forces consensus. For every $\gamma>0$ the modulus $s\{\log(e/s)\}^{1+\gamma}$ has a convergent reciprocal integral, so there are counterexample links that are $C^{1,\alpha}$ for every $\alpha<1$ simultaneously. Thus Lipschitz continuity of the derivative suffices for rigidity, and no H\"older exponent below one does. The class threshold is sharp in this sense; an individual link with a weaker modulus may still be rigid.
+
+The next result is quantitative. It is stated on the probability scale: $g$ is defined on a compact interval $J\subseteq[0,1]$ containing the reports, and the pooled value $P=g^{-1}(\sum_ia_ig(X_i))$ also lies in $J$.
+
+\begin{theorem}[Approximate coherence]\label{thm:approx}
+Let $g\in C^1(J)$ with $g'>0$, and let $\mathcal V$ be the total variation of $\log g'$ on $J$. For any reports in $J$, any event $D$ and $Z=\E[D\mid X_1,\dots,X_m]$,
+\[
+ c_{\mathcal V}\,\E\sum_ia_i(X_i-P)^2\le\E|Z-P|+\sum_ia_i\,\E\big|\E[D\mid X_i]-X_i\big|,\qquad c_{\mathcal V}=(1-e^{-1})e^{-1-\mathcal V}.
+\]
+In particular, if $\log g'$ has bounded variation on $J$, an exactly coherent pool of calibrated reports forces consensus.
+\end{theorem}
+\begin{proof}
+Let $J=[l,l']$, $\mathcal V(x)$ the variation of $\log g'$ on $[l,x]$, and $\chi(x)=\exp\{-(x-l)-\mathcal V(x)\}$, so $e^{-1-\mathcal V}\le\chi\le1$. For $x<s$ in $J$ and $t\in[x,s]$, $\chi(x)/\chi(s)\ge e^{s-x}g'(t)/g'(s)$; for $x>s$ and $t\in[s,x]$, $\chi(x)/\chi(s)\le e^{-(x-s)}g'(t)/g'(s)$. Let $d=|x-s|\le1$. If $x<s$, choose $t$ maximising $g'$ on $[x,s]$; then $\chi(x)d\ge e^d\chi(s)\{g(s)-g(x)\}/g'(s)$, so
+\[
+ \chi(x)(s-x)-\frac{\chi(s)}{g'(s)}\{g(s)-g(x)\}\ge \chi(x)d(1-e^{-d})\ge(1-e^{-1})e^{-1-\mathcal V}d^2 .
+\]
+If $x>s$, choose $t$ minimising $g'$ on $[s,x]$; the same expression is at least $\chi(x)d(e^d-1)\ge e^{-1-\mathcal V}d^2$. Put $s=P$, $x=X_i$, multiply by $a_i$ and sum: the $g$-terms cancel because $\sum_ia_i\{g(P)-g(X_i)\}=0$. Hence $c_{\mathcal V}\E\sum_ia_i(X_i-P)^2\le\E\sum_ia_i\chi(X_i)(P-X_i)$. Split $P-X_i=(P-Z)+(Z-X_i)$. Since $0<\chi\le1$ the first part is at most $\E|Z-P|$, and $\E[\chi(X_i)(Z-X_i)]=\E[\chi(X_i)(\E[D\mid X_i]-X_i)]$ is at most the calibration error of expert~$i$.
+\end{proof}
+
+The variation of $\log g'$ is unchanged if the scale is reparametrised monotonically, so the last assertion is equivalent to the corresponding statement for $\log G'$ on the transformed scale. Theorem~\ref{thm:approx} contains the rigidity part of Theorem~\ref{thm:osgood} for Lipschitz log-derivatives, but not the Osgood case.
+
+\begin{proposition}[Prescribed weights and exchangeability]\label{prop:weights}
+In the convergent-integral case of Theorem~\ref{thm:osgood}, a counterexample exists for every prescribed vector of at least two positive weights summing to one. If the joint law of the reports is exchangeable, a compatible fixed-link pool with unequal weights forces consensus for every strictly increasing link.
+\end{proposition}
+\begin{proof}
+First take weights $\lambda,1-\lambda$. Assign successive upper vertices $x_{K_0},x_{K_0+1},\dots$ alternately to experts 1 and 2, and give each reflected vertex the label of its upper counterpart. Let $\theta_j$ be the weight of the upper vertex of edge $j$. Modify the bump so that it equals $1$ at both $\lambda$ and $1-\lambda$; the posterior of upper edge $j$ is then $x_j+h_j(\theta_j+1/j)$, strictly inside the edge once $K_0$ is large. Put $w_j=q_j/\{h_j(\theta_j+1/j)\}$ and $q_{j+1}/q_j=(1-\theta_j-1/j)/(\theta_j+1/j)$. Since $\log\{(1-s)/s\}$ has derivative at most $-4$, this ratio is at most $e^{-4/j}(1-\theta_j)/\theta_j$; the odds factors alternate between reciprocals, so their partial products are bounded and $q_j=O(j^{-4})$. Reflected edges get the masses of their upper counterparts, and each vertex belongs to the same expert on both incident edges, so the balance holds at every report. More than two experts can be split into two nonempty groups whose members repeat one of the two reports, with group weights summing to $\lambda$ and $1-\lambda$.
+
+For exchangeability, write $\Psi(X)$ for the pool and $X^{ij}$ for $X$ with coordinates $i,j$ swapped. If $a_i>a_j$, calibration and exchangeability give
+\[
+ 0=\E(X_i^2-X_j^2)=\E[(X_i-X_j)\Psi(X)]=\tfrac12\E\big[(X_i-X_j)\{\Psi(X)-\Psi(X^{ij})\}\big],
+\]
+and the integrand is positive whenever $X_i\ne X_j$. So $X_i=X_j$ almost surely, and exchangeability extends this to every pair.
+\end{proof}
+
+\begin{corollary}[An absolutely continuous counterexample]\label{cor:density}
+The equal-weight counterexamples of Theorem~\ref{thm:osgood} may be chosen with an exchangeable pair of reports having a joint density.
+\end{corollary}
+\begin{proof}
+Take the bump $\psi$ equal to $1$ near $1/2$ and to $0$ near $0$ and $1$, and fix $\delta\in(0,1/6)$ so small that these neighbourhoods contain the points within $\delta$ of their centres. Displace every vertex of the two-sided path independently and uniformly by at most $\delta$ times the shorter of its two incident edges; the central vertex gets one displacement of radius $\delta h_{K_0}$. Displaced vertices stay ordered and lie where $G$ is the identity. Conditional on the displacements, index edges $j\ge K_0$ outwards on each half. The edge length $L_j$ lies between $(1-2\delta)h_j$ and $(1+2\delta)h_j$, and the bump is constant at the shifted midpoint, so the pooled probability lies a fraction $b_j=1/2+h_j/(jL_j)$ of the way from the inner to the outer endpoint, on either half. Increasing $K_0$ ensures $b_j<1$. On each half start with $q_{K_0}=1$, give edge $j$ raw mass $q_j/(L_jb_j)$ with $q_{j+1}=q_j(1-b_j)/b_j$. As before $q_j=O(j^{-4/(1+2\delta)})$ uniformly, and the masses $O(j^{2-4/(1+2\delta)})$ are summable since $\delta<1/6$. Divide by the common total; the central residuals are $+1$ and $-1$ and cancel. Assign orientations at random. Calibration holds given the displacements, hence unconditionally, and the posterior is the fixed pool throughout. Each ordered pair of neighbouring displaced vertices has a continuous law, there are countably many, and selection preserves null sets, so the report law is absolutely continuous.
+\end{proof}
+
+\section{The prior and diagonal fixed points}\label{sec:prior}
+This section shows that the prior is not determined by the pooling rule. Dawid, DeGroot and Mortera \cite[\S4.5, p.~283]{DDM} conjecture that a continuous pooling rule $\Psi$, compatible with a law that puts no mass at $(0,0)$ or $(1,1)$, satisfies $\Psi(\pi,\pi)=\pi$; if so, the prior of any rule with exactly one interior diagonal fixed point would be identified by the rule. A short example shows that the fixed-point property can fail.
+
+\begin{proposition}\label{prop:simplefp}
+Let $X_1,X_2$ be independent and uniform on $[3/8,5/8]$, let $f(x)=(x-\tfrac12)^2-\tfrac1{192}$, and let $\Psi(x,y)=x+y-\tfrac12+f(x)f(y)$. Drawing $D$ with conditional probability $\Psi(X_1,X_2)$ gives calibrated reports with prior $1/2$, while $\Psi(\tfrac12,\tfrac12)=\tfrac12+192^{-2}$.
+\end{proposition}
+\begin{proof}
+On the support $x+y-\tfrac12\in[\tfrac14,\tfrac34]$ and $|f|\le1/96$, so $\Psi$ takes values in $(0,1)$. Since $\E f(X_2)=\tfrac1{192}-\tfrac1{192}=0$, $\E[\Psi\mid X_1]=X_1+\E X_2-\tfrac12=X_1$, and similarly for $X_2$. The point $(1/2,1/2)$ is interior to the support, so continuity fixes the value of the posterior there.
+\end{proof}
+
+This rule is strictly increasing in each report on the support, but it is not a mean: its diagonal $\Psi(x,x)=2x-\tfrac12+f(x)^2$ has its fixed point at $x\approx0.49997$, near the prior but not equal to it. The stronger statement is that a single regular rule with exactly one diagonal fixed point can be compatible with every prior, so that the fixed point identifies nothing.
+
+\begin{theorem}[Complete nonidentification of the prior]\label{thm:prior}
+There is a symmetric continuous pooling rule $\Psi:[0,1]^2\to[0,1]$, strictly increasing in each argument and real analytic on $(0,1)^2$, with exactly one interior diagonal fixed point, such that every prior $\pi\in(0,1)$ is compatible with $\Psi$. For each $\pi$, the joint report law can have a smooth density positive everywhere on $(0,1)^2$.
+\end{theorem}
+\begin{proof}
+\emph{The rule.} Let
+\[
+ k(u)=\Phi\Big(\frac{\Phi^{-1}(u)+\sqrt2}{\sqrt7}\Big),\qquad T(u)=\frac{u+k(u)}2,\qquad \Psi(x,y)=\frac{T^{-1}(x)+T^{-1}(y)}2 .
+\]
+Both $k$ and $T$ extend to increasing homeomorphisms of $[0,1]$ with positive derivatives inside, so $\Psi$ has the stated regularity. Its interior diagonal fixed points are those of $k$, and there is exactly one, $r=\Phi(\sqrt2/(\sqrt7-1))\approx0.8049$; $k(u)>u$ on $(0,r)$ and $k(u)<u$ on $(r,1)$.
+
+\emph{Reduction.} We adapt the recalibration device of Dawid, DeGroot and Mortera \cite[\S3.1]{DDM}, keeping one regression $k$ fixed while the prior changes. Suppose $(U,V)$ is exchangeable with $\E[V\mid U]=k(U)$, and let the event have conditional probability $(U+V)/2$ given $(U,V)$. Its probability given $U$ is $T(U)$, and given $V$ it is $T(V)$. Since $T$ is one-to-one, $X=T(U)$ and $Y=T(V)$ are calibrated, the posterior is $\Psi(X,Y)$, and the prior is $\E U$. Mixtures of exchangeable laws with regression $k$ keep the regression, by linearity of $\E[(V-k(U))\varphi(U)]=0$.
+
+\emph{A Gaussian law.} Let $(A,B)$ be jointly normal with means $\sqrt2$, unit variances and correlation $1/2$, and $(U,V)=(\Phi(A),\Phi(B))$. Given $A=a$, $B$ is normal with mean $(a+\sqrt2)/2$ and variance $3/4$, and $\E\Phi(N)=\Phi(\mu/\sqrt{1+\sigma^2})$ for $N$ normal with mean $\mu$ and variance $\sigma^2$. Hence $\E[V\mid U]=k(U)$. This law has prior $\Phi(1)\approx0.8413\ne r$ and a positive analytic density.
+
+\emph{Priors near $0$ and $1$.} Fix $0<u<r<v<1$, and let $\alpha=k(u)-u>0$, $\gamma=v-k(v)>0$. The two-state chain on $\{u,v\}$ moving from $u$ to $v$ with probability $\alpha/(v-u)$ and from $v$ to $u$ with probability $\gamma/(v-u)$ has regression $k$ and is reversible under masses $\gamma/(\alpha+\gamma)$ and $\alpha/(\alpha+\gamma)$. All four transition probabilities are positive since $u<k(u)<r<k(v)<v$. The stationary mean $(\gamma u+\alpha v)/(\alpha+\gamma)$ tends to $0$ as $u\downarrow0$ and to $1$ as $v\uparrow1$.
+
+\emph{Smoothing.} Take smooth densities supported in small disjoint neighbourhoods of $u$ and $v$, inside $(0,r)$ and $(r,1)$, and mix them into a law $\mu$ with $\int(k(w)-w)\,d\mu(w)=0$; the mixing weight is unique because the two integrals have opposite signs. Let $m_\mu=\int w\,d\mu$ and $C=\operatorname{Cov}_\mu(w,k(w))>0$, positive because $k$ is strictly increasing. The kernel
+\[
+ K(s,t)=1+\frac{(k(s)-m_\mu)(k(t)-m_\mu)}{C}
+\]
+satisfies $\int K(s,t)\,d\mu(t)=1$ and $\int tK(s,t)\,d\mu(t)=k(s)$. For the two-point limit these identities determine the transition matrix, whose entries are positive; by continuity $K>0$ on the product of the supports once the neighbourhoods are small. Then $K\,d\mu\otimes d\mu$ is an exchangeable law with smooth density and regression $k$, and its mean tends to the two-state mean.
+
+\emph{Every prior.} Given $\pi\in(0,1)$, take two such laws with means on either side of $\pi$, mix a small amount of the Gaussian law into each, keeping the bracketing, and take the convex combination with mean $\pi$. The coordinate change $(T,T)$ preserves smoothness and positivity of the density.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+This section summarises what is settled, what the results mean, and what remains open.
+
+\paragraph{Status of the questions.} Table~\ref{tab:status} lists the questions of Section~\ref{sec:intro}.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}\toprule
+Question&Status and where\\\midrule
+Without a constant term, one expert is extraneous \cite[p.~283]{DDM}&False with weights above one \cite[Ex.~3.5]{GR}. With positive weights summing to one: false on countable spaces (Examples~\ref{ex:heavy}, \ref{ex:bounded}), true on finite spaces \cite[Thm.~2]{Zhang}. For Student and Kaniadakis scales, false exactly when $\nu<1$ (Theorem~\ref{thm:main}); true for logit and probit.\\
+The two experts and the prior cannot all have positive weight \cite[p.~283]{DDM}&False: possible for a suitable link (Proposition~\ref{prop:bounded}); for Student and Kaniadakis scales exactly when $\sum_ia_i^\nu>1$, for every panel size; for general links with two experts, decided by the lighter tail (Theorem~\ref{thm:asym}).\\
+Prior is a diagonal fixed point of a continuous rule \cite[p.~283]{DDM}&False (Proposition~\ref{prop:simplefp}); one analytic rule is compatible with every prior (Theorem~\ref{thm:prior}).\\
+Linear pool with a prior term, $m\ge3$ experts&Consensus, by Ranjan--Gneiting \cite[Thm.~2.1]{RG} with the prior as an extra calibrated forecast (see below).\\
+\bottomrule
+\end{tabular}
+\caption{The questions and their status.}\label{tab:status}
+\end{table}
+
+For two experts, Dawid, DeGroot and Mortera \cite[\S4.1]{DDM} showed that the linear rule $\alpha_0\pi+\alpha_1X_1+\alpha_2X_2$ with $\alpha_0\ge0$ and $\alpha_1,\alpha_2>0$ is compatible only with an extraneous expert or agreeing experts, They suggested that the weights of a linear pool cannot all be strictly positive for more than two experts either \cite[\S6]{DDM}, and Zhang notes in a footnote \cite{Zhang} that this extension appeared open. Taking expectations forces $\alpha_0+\sum_i\alpha_i=1$. The constant forecast $\pi$ is calibrated, so Theorem~2.1(a) of Ranjan and Gneiting \cite{RG}, applied to the forecasts $X_1,\dots,X_m,\pi$, shows that the pool is uncalibrated, hence not the posterior, unless all forecasts coincide. Lemma~\ref{lem:concave} with $H(t)=t/(1+t)$ gives the same conclusion.
+
+\paragraph{What the results mean.} The threshold is a statement about tails. A fixed-weight pool can be exact only if the scale stretches extreme probabilities strongly enough: on the transformed scale, a report near $1$ must be able to dominate the average. Light-tailed scales such as log-odds and probit compress extreme probabilities too much, and pooling on them forces agreement. Heavy-tailed scales with index $\nu<1$ allow it, and the weights then enter only through $\sum_ia_i^\nu$. The constructed information structures are special. In them, experts sometimes report probabilities extremely close to $0$ or $1$, and Lemma~\ref{lem:bounded} shows that this is unavoidable when the prior has positive weight. Each construction balances calibration along an infinite ladder of reports, and its positive density comes from mixing in a small whole-plane component. The results show what is logically possible. They do not recommend a pooling rule for a given panel, for which the joint law of the reports is the relevant input. Theorem~\ref{thm:approx} gives the practical counterpart: on a bounded, regular scale, a pool that is nearly exact for nearly calibrated experts forces the experts to nearly agree.
+
+The positive-density versions (Theorems~\ref{thm:main} and~\ref{thm:prescribed}) also matter for the philosophy of deference. There the posterior is defined by conditioning on the reports, and a law with a density positive almost everywhere makes the conclusions independent of conditioning on events of probability zero.
+
+\paragraph{Open problems.} (1) Classify the links that admit a compatible pool with zero prior weight; Theorem~\ref{thm:osgood} shows that this depends on global regularity, not only on the tails. (2) Extend Theorem~\ref{thm:asym} to three or more experts, which requires a finite-panel construction without reflection symmetry. (3) Find report laws with a density on $(0,1)^m$ for $m\ge3$. (4) Give a quantitative version of the tail threshold, in the spirit of Theorem~\ref{thm:approx}, for unbounded scales.
+
+\paragraph{Reproducibility.} The scripts \texttt{check\_exact.py}, \texttt{check\_analytic.py} and \texttt{check\_tails.py} recompute the examples and test selected steps of the proofs numerically: the exact examples and the fixed-point example in rational arithmetic, the tail mass ratios and the Gaussian and smoothed constructions of Theorem~\ref{thm:prior} at high precision, and the tail curvature bounds, the one-tail cutoff inequality and the constant of Theorem~\ref{thm:approx} on grids. The proofs are analytic. The computations are checks and are not used in any proof.
+
+\paragraph{AI use and status.} This manuscript was prepared with AI assistance by merging two AI-assisted drafts on the same question, one on Student scales and one on Kaniadakis scales. It has not received external peer review or proof-assistant verification.
+
+\begin{thebibliography}{99}
+\bibitem{Arieli} I. Arieli, Y. Babichenko, F. Sandomirskiy and O. Tamuz (2021). Feasible joint posterior beliefs. \emph{Journal of Political Economy} 129(9), 2546--2594. \url{https://doi.org/10.1086/714993}
+\bibitem{BP} K. Burdzy and S. Pal (2019). Contradictory predictions. arXiv:1912.00126.
+\bibitem{Cichomski} S. Cichomski (2020). Maximal spread of coherent distributions: a geometric and combinatorial perspective. arXiv:2007.08022.
+\bibitem{DDM} A. P. Dawid, M. H. DeGroot, J. Mortera, R. Cooke, S. French, C. Genest, M. J. Schervish, D. V. Lindley, K. J. McConway and R. L. Winkler (1995). Coherent combination of experts' opinions. \emph{Test} 4(2), 263--313. \url{https://doi.org/10.1007/BF02562628}
+\bibitem{GR} T. Gneiting and R. Ranjan (2013). Combining predictive distributions. \emph{Electronic Journal of Statistics} 7, 1747--1782. \url{https://doi.org/10.1214/13-EJS823}
+\bibitem{KS} G. Kaniadakis and A. M. Scarfone (2002). A new one-parameter deformation of the exponential function. \emph{Physica A: Statistical Mechanics and its Applications} 305(1--2), 69--75. \url{https://doi.org/10.1016/S0378-4371(01)00642-2}
+\bibitem{LMW} N. Laha, Z. Miao and J. A. Wellner (2021). Bi-$s^*$-concave distributions. \emph{Journal of Statistical Planning and Inference} 215, 127--157. \url{https://doi.org/10.1016/j.jspi.2021.03.001}
+\bibitem{NR} E. Neyman and T. Roughgarden (2023). From proper scoring rules to max-min optimal forecast aggregation. \emph{Operations Research} 71(6), 2175--2195. \url{https://doi.org/10.1287/opre.2022.2414}
+\bibitem{RG} R. Ranjan and T. Gneiting (2010). Combining probability forecasts. \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology} 72(1), 71--91. \url{https://doi.org/10.1111/j.1467-9868.2009.00726.x}
+\bibitem{Weatherson} B. Weatherson (2026). Deference and infinite frames. \emph{The Australasian Journal of Logic} 23(2), 91--108. \url{https://doi.org/10.26686/ajl.v23i2.9691}
+\bibitem{Zhang} S. Zhang (2026). Coherent combination of experts' opinions: another impossibility result. \emph{Theory and Decision} 100(2), 451--478 (online 2025). \url{https://doi.org/10.1007/s11238-025-10092-6}
+\end{thebibliography}
+\end{document}

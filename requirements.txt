@@ -1,0 +1,4 @@
+# check_exact.py: Python standard library only
+mpmath==1.3.0   # check_analytic.py, check_tails.py
+numpy==2.3.5    # check_analytic.py
+scipy==1.17.0   # check_analytic.py

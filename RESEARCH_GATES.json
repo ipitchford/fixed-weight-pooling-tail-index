@@ -1,0 +1,279 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (17-24 November 2026), refs.bib, REVIEW_SUMMARY.md and the paper (Sections 1 and 9). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Normalised extraneous-expert conjecture and the three-coefficient conjecture fail on countable spaces (explicit rational laws)",
+   "unit": "statement",
+   "paperLocation": "Examples 3.1-3.2, Proposition 3.3",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Dawid-DeGroot-Mortera 1995 (conjectures); Gneiting-Ranjan 2013 Ex. 3.5 (unrestricted weights); Zhang 2026 (finite spaces); Weatherson 2026 (report-dependent weights)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no countable counterexample with weights summing to one found"
+  },
+  {
+   "claim": "Tail-index threshold: for Student and Kaniadakis links a compatible law exists iff sum a_i^nu > 1, every panel size and prior weight; never for logit/probit",
+   "unit": "statement",
+   "paperLocation": "Theorem 1.1",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Ranjan-Gneiting 2010 (linear pool); Zhang 2026; Dawid-DeGroot-Mortera 1995 Section 4.1 (two-expert linear results)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "classification new; linear-pool results credited"
+  },
+  {
+   "claim": "Two experts, positive prior weight, general tails: the lighter tail decides",
+   "unit": "statement",
+   "paperLocation": "Theorem 6.1",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": ""
+  },
+  {
+   "claim": "Osgood threshold on bounded scales and approximate-coherence inequality",
+   "unit": "statement",
+   "paperLocation": "Theorems 7.1-7.2",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": ""
+  },
+  {
+   "claim": "Prior not identified by the pooling rule; diagonal fixed-point conjecture false",
+   "unit": "statement",
+   "paperLocation": "Proposition 8.1, Theorem 8.2",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Dawid-DeGroot-Mortera 1995 Section 4.5 p. 283 (conjecture)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "conjecture credited"
+  },
+  {
+   "claim": "Linear pool with prior term and m >= 3 experts forces consensus",
+   "unit": "statement",
+   "paperLocation": "Section 9",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Ranjan-Gneiting 2010 Thm 2.1; Dawid-DeGroot-Mortera 1995 Section 6 (suggestion); Zhang 2026 (noted open)",
+   "verdict": "known-cited",
+   "verdictNote": "attributed to Ranjan-Gneiting; recorded as a consequence, not a new result"
+  },
+  {
+   "claim": "Method: balance calibration along an infinite ladder of reports (path lemma) with tail-mass summability, and a convexity/cutoff argument on the odds scale in one tail",
+   "unit": "method",
+   "paperLocation": "Lemma 2.1, Sections 4-5",
+   "searches": [
+    {
+     "date": "2026-11-24",
+     "corpus": "Semantic Scholar and arXiv searches; Google Scholar citers of Dawid-DeGroot-Mortera 1995 and Gneiting-Ranjan 2013; PhilPapers (deference); the Evidence Press corpus",
+     "query": "coherent combination of experts opinions; calibrated forecasts pooling exact posterior; quasi-arithmetic / generalized linear / logarithmic pool calibration; extraneous expert conjecture; deference to multiple experts; Kaniadakis logarithm pooling"
+    },
+    {
+     "date": "2026-11-24",
+     "corpus": "the cited works, obtained and read: Dawid-DeGroot-Mortera 1995 (Sections 3.1, 4, 4.1, 4.5, 6), Gneiting-Ranjan 2013, Ranjan-Gneiting 2010, Zhang 2026, Weatherson 2026, Neyman-Roughgarden 2023, Arieli et al. 2021, Burdzy-Pal 2019, Cichomski 2020, Kaniadakis-Scarfone 2002, Laha-Miao-Wellner 2021",
+     "query": "exact statement and scope of each conjecture and theorem (weights, constant term, finite or infinite spaces, binary or continuous outcomes); which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Dawid-DeGroot-Mortera 1995 Section 3.1 (recalibration); coherent-distribution literature (Burdzy-Pal 2019; Cichomski 2020); Arieli et al. 2021 (feasible joint posteriors)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "calibration-balance and coherent-distribution tools credited; the tail-index ladder construction found nowhere in the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Dawid, A. P., DeGroot, M. H., Mortera, J. et al. (1995), Test 4(2), 263-313",
+   "usedFor": "the conjectures; two-expert linear results",
+   "readWhat": "Sections 3.1, 4, 4.1, 4.5 and 6 in detail",
+   "evidenceLocator": "https://doi.org/10.1007/BF02562628",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Gneiting, T. and Ranjan, R. (2013), Electron. J. Statist. 7, 1747-1782",
+   "usedFor": "normalised conjecture; Ex. 3.5",
+   "readWhat": "Section 3 (Thm 3.4, Ex. 3.5)",
+   "evidenceLocator": "https://doi.org/10.1214/13-EJS823",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Ranjan, R. and Gneiting, T. (2010), J. R. Stat. Soc. B 72, 71-91",
+   "usedFor": "linear pool uncalibrated",
+   "readWhat": "Theorem 2.1 and its proof",
+   "evidenceLocator": "https://doi.org/10.1111/j.1467-9868.2009.00726.x",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Zhang, S. (2026), Theory and Decision 100, 451-478",
+   "usedFor": "finite-space theorem",
+   "readWhat": "whole paper",
+   "evidenceLocator": "https://doi.org/10.1007/s11238-025-10092-6",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Weatherson, B. (2026), Australas. J. Logic 23(2), 91-108",
+   "usedFor": "infinite Gaussian deference model",
+   "readWhat": "Section 1 and the model",
+   "evidenceLocator": "https://doi.org/10.26686/ajl.v23i2.9691",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Neyman, E. and Roughgarden, T. (2023), Oper. Res. 71(6)",
+   "usedFor": "quasi-arithmetic pools as max-min aggregators",
+   "readWhat": "main results",
+   "evidenceLocator": "https://doi.org/10.1287/opre.2022.2414",
+   "date": "2026-11-24"
+  },
+  {
+   "citation": "Kaniadakis, G. and Scarfone, A. M. (2002), Physica A 305",
+   "usedFor": "deformed logarithm",
+   "readWhat": "definitions",
+   "evidenceLocator": "https://doi.org/10.1016/S0378-4371(01)00642-2",
+   "date": "2026-11-24"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Links with zero prior weight in general",
+   "closingQuestion": "Which links admit a compatible pool with beta = 0?",
+   "triedOrSearched": "Theorem 7.1 shows dependence on global regularity",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (1) in Section 9",
+   "whyNotClosedNow": "Open problem (1) in Section 9"
+  },
+  {
+   "limitation": "Asymmetric tails with three or more experts",
+   "closingQuestion": "Does Theorem 6.1 extend to m >= 3?",
+   "triedOrSearched": "needs a finite-panel construction without reflection symmetry",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (2)",
+   "whyNotClosedNow": "Open problem (2)"
+  },
+  {
+   "limitation": "Densities for three or more experts",
+   "closingQuestion": "Are there compatible laws with a density on (0,1)^m for m >= 3?",
+   "triedOrSearched": "considered in the revision round",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (3)",
+   "whyNotClosedNow": "Open problem (3)"
+  },
+  {
+   "limitation": "Constructed information structures; reports near 0 and 1",
+   "closingQuestion": "Can exact pools occur with bounded reports?",
+   "triedOrSearched": "answered: no when beta > 0 (Lemma 4.2)",
+   "estimatedCost": "done",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit require(); negative controls exit 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "database searches; load-bearing sources read; some deference and extremizing papers not obtained and not cited",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-24",
+  "proposals": [
+   "unify Student and Kaniadakis by tail index",
+   "asymmetric tails",
+   "approximate coherence with better constant",
+   "diagonal fixed points",
+   "quantitative threshold on unbounded scales",
+   "densities for m >= 3"
+  ],
+  "actions": [
+   "done: Lemma 4.1, Theorem 4.3, Lemmas 4.4-4.6",
+   "done: Theorem 6.1",
+   "done: Theorem 7.2",
+   "done: Proposition 8.1, Theorem 8.2",
+   "attempted, not landed: open problem",
+   "attempted, not landed: open problem"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  replay:
+    name: Manifest; three scripts under python -O; byte comparison; negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install -r requirements.txt
+      - name: Run every script in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys, numpy, scipy, mpmath; print(sys.version, numpy.__version__, scipy.__version__, mpmath.__version__)'
+          set -e
+          P="python3 -I -B -O"
+          $P code/check_exact.py --output results/exact.json
+          $P code/check_analytic.py --output results/analytic.json
+          $P code/check_tails.py --output results/tails.json
+          for f in exact analytic tails; do cmp "results/$f.json" "$GITHUB_WORKSPACE/results/$f.json"; done
+          echo "all outputs byte-identical"
+      - name: Negative control (changed expected value must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp code/check_exact.py "$N/"; cd "$N"
+          sed -i 's/Q(169, 9700)/Q(170, 9700)/' check_exact.py
+          grep -q 'Q(170, 9700)' check_exact.py
+          if python3 -I -B -O check_exact.py --output out.json > out.txt 2>&1; then echo "changed value not detected"; exit 1; fi
+          grep "FAILED: excess Brier loss" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

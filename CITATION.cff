@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold"
+abstract: "Unrefereed research candidate. A fixed-weight average of calibrated probability forecasts on a transformed scale, g(Z) = sum a_i g(X_i) + beta g(pi), can be the exact Bayesian posterior while the forecasters disagree on countable spaces, refuting the Dawid-DeGroot-Mortera conjectures; on Student-t and Kaniadakis scales of tail index nu this happens if and only if sum a_i^nu > 1, and never on the log-odds or probit scales."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24723255"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24723255"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24723254"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/fixed-weight-pooling-tail-index"
+url: "https://evidencepress.org/releases/fixed-weight-pooling-tail-index/"
+license: CC0-1.0
+keywords:
+  - opinion pooling
+  - forecast aggregation
+  - calibration
+  - quasi-arithmetic pool
+  - Student t
+  - Kaniadakis logarithm
+  - regular variation
+preferred-citation:
+  type: article
+  title: "Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24723255"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

@@ -1,0 +1,95 @@
+{
+ "title": "Fixed-weight pooling of calibrated binary forecasts: a tail-index threshold",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Several forecasters give probabilities for the same event, and each is calibrated: when one says 70%, the event happens 70% of the time. A common way to combine them is a fixed-weight average on some scale (probabilities, log-odds or probit): g(Z) = &Sigma; a<sub>i</sub> g(X<sub>i</sub>) + &beta; g(&pi;), with &pi; the prior and &beta; = 1 &minus; &Sigma; a<sub>i</sub> &ge; 0. Can such a rule be exactly the Bayesian posterior when the forecasters disagree? Dawid, DeGroot and Mortera (Test 4, 1995) conjectured that without a constant term one forecaster must then be redundant, and that the forecasters and the prior cannot all receive positive weight. For weights summing to one the first conjecture was later endorsed by Gneiting and Ranjan and proved for finite probability spaces by Zhang.</p><p><strong>Results.</strong> (1) Both conjectures fail on countable spaces, with explicit rational examples (forecasts 1/2, 13/14, 97/98, ...). (2) For Student-t quantile scales with &nu; degrees of freedom and for Kaniadakis deformed log-odds scales (&nu; = 1/&kappa;), calibrated forecasters can disagree under the pool if and only if &Sigma; a<sub>i</sub><sup>&nu;</sup> &gt; 1, for every panel size and prior weight; with weights summing to one this means &nu; &lt; 1. The log-odds and probit scales never allow disagreement. (3) For two forecasters with positive prior weight on general scales, the lighter of the two tails decides. (4) On bounded scales an Osgood integral gives a sharp regularity boundary, and an inequality bounds disagreement under an approximately exact pool. (5) The prior cannot be read off a pooling rule: one smooth rule with a single diagonal fixed point is compatible with every prior.</p><p><strong>Limits.</strong> These are existence results for constructed information structures, in which forecasts come very close to 0 and 1 (unavoidable when the prior has weight). They are not advice for pooling any real panel. Scales with zero prior weight in general, three or more forecasters with general tails, and densities for three or more forecasters remain open.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), three Python scripts (exact rational checks of the examples; high-precision checks of tail ratios, curvature bounds and constants using mpmath, NumPy and SciPy) with their outputs, the bibliography, a machine-readable index, a research-gate record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with computational checks. Internal AI-assisted review only: a Claude review panel (editor, domain, perspective, devil's advocate), a methodology review, a line-by-line proof audit, clean replays, one revision round and a re-review; attributions checked against the primary sources. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "opinion pooling",
+  "forecast aggregation",
+  "calibration",
+  "quasi-arithmetic pool",
+  "logarithmic pool",
+  "Student t",
+  "Kaniadakis logarithm",
+  "regular variation",
+  "deference",
+  "Bayesian coherence"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/fixed-weight-pooling-tail-index/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/fixed-weight-pooling-tail-index/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1086/714993",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/bf02562628",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/13-ejs823",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/s0378-4371(01)00642-2",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jspi.2021.03.001",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/opre.2022.2414",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.1467-9868.2009.00726.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.26686/ajl.v23i2.9691",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s11238-025-10092-6",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:1912.00126",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2007.08022",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}
